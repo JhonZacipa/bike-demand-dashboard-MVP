@@ -1,0 +1,56 @@
+# ============================================================
+# Docker Compose - Full Stack AI Application
+# ALL components are free & open source
+# ============================================================
+# Costs:  $0 in licensing
+# Costs:  Only compute (server/cloud) when deploying to production
+# ============================================================
+
+services:
+  # 🐍 Python FastAPI - ML Model Server
+  ai-service:
+    build: ./backend-ai
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  # 🔵 .NET 10 API - Business Logic Layer (BFF)
+  api:
+    build: ./backend-dotnet
+    ports:
+      - "5000:5000"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - AIService__BaseUrl=http://ai-service:8000
+    depends_on:
+      ai-service:
+        condition: service_healthy
+
+  # 🎨 Frontend - React/Vite (or serve static build)
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+
+  # 🐘 PostgreSQL - Free database (optional, for persistence)
+  # db:
+  #   image: postgres:17
+  #   environment:
+  #     POSTGRES_DB: aidashboard
+  #     POSTGRES_USER: appuser
+  #     POSTGRES_PASSWORD: ${DB_PASSWORD:-localdev123}
+  #   ports:
+  #     - "5432:5432"
+  #   volumes:
+  #     - pgdata:/var/lib/postgresql/data
+
+# volumes:
+#   pgdata:
