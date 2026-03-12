@@ -2,18 +2,18 @@
 
 > **.NET 10 + FastAPI + React** — Predicción de demanda de bicicletas con Machine Learning
 
-## 🏗️ Arquitectura
+##  Arquitectura
 
 ```
-┌─────────────┐     ┌──────────────────┐     ┌─────────────────┐
-│   Frontend   │────▶│   .NET 10 API    │────▶│  FastAPI + ML   │
-│   React      │     │   (BFF Layer)    │     │  scikit-learn   │
-│   Recharts   │◀────│  Business Logic  │◀────│  Model Serving  │
-└─────────────┘     └──────────────────┘     └─────────────────┘
+┌─────────────┐      ┌──────────────────┐      ┌─────────────────┐
+│   Frontend  │────▶ │   .NET 10 API    │────▶│  FastAPI + ML   │
+│   React     │      │   (BFF Layer)    │      │  scikit-learn   │
+│   Recharts  │◀──── │  Business Logic  │◀────│  Model Serving  │
+└─────────────┘      └──────────────────┘      └─────────────────┘
     :3000               :5000                     :8000
 ```
 
-## 💰 Desglose de Costos de Licencias
+##  Desglose de Costos de Licencias
 
 | Componente | Licencia | Costo |
 |---|---|---|
@@ -43,7 +43,7 @@
 
 **Mínimo viable en producción: ~$5/mes** (VPS básico sin GPU)
 
-## 🚀 Inicio Rápido
+##  Inicio Rápido
 
 ### Prerrequisitos (todos gratuitos)
 - .NET 10 SDK
@@ -81,7 +81,7 @@ npm run dev
 docker compose up --build
 ```
 
-## 📡 API Endpoints
+##  API Endpoints
 
 ### FastAPI (ML Service - :8000)
 | Method | Endpoint | Descripción |
@@ -102,14 +102,14 @@ docker compose up --build
 | POST | `/api/analyze/scenario` | Análisis 24h |
 | POST | `/api/analyze/sensitivity` | Análisis de sensibilidad |
 
-## 🧠 Modelo ML
+##  Modelo ML
 
 - **Algoritmo**: Gradient Boosting + Polynomial Features (degree=2)
 - **Features**: temperatura, humedad, viento, hora, fin de semana, festivo, estación
 - **Métricas**: R² = 0.93+, RMSE ≈ 22
 - **Entrenamiento**: On-startup con datos sintéticos (reemplazar con datos reales)
 
-## 📦 Estructura del Proyecto
+##  Estructura del Proyecto
 
 ```
 fullstack-ai/
@@ -128,7 +128,7 @@ fullstack-ai/
 └── README.md
 ```
 
-## 🔄 Para Producción
+##  Para Producción
 
 1. **Reemplazar datos sintéticos** con dataset real de Kaggle o datos propios
 2. **Agregar autenticación** (JWT con ASP.NET Identity — gratuito)
